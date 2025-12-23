@@ -1,0 +1,42 @@
+{
+    "manifest_version": 3,
+    "name": "Udemy Transcript Extractor",
+    "version": "1.0",
+    "description": "Extract Udemy course transcripts and download all files in a ZIP archive.",
+    "permissions": [
+        "storage",
+        "tabs",
+        "scripting",
+        "unlimitedStorage"
+    ],
+    "host_permissions": [
+        "https://*.udemy.com/*",
+        "https://*.udemycdn.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://*.udemy.com/course/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

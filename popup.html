@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udemy 逐字稿擷取器</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Udemy 逐字稿擷取器</h1>
+            <p class="subtitle">選擇章節 -> 自動擷取 -> ZIP 打包</p>
+        </header>
+
+        <div id="status" class="status hidden"></div>
+
+        <div id="progress-container" class="progress-container hidden">
+            <div class="progress-info">
+                <span id="progress-text">處理中...</span>
+                <span id="progress-count">0/0</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="current-item" class="current-item"></p>
+        </div>
+
+        <div id="main-controls" class="controls">
+            <!-- Step 1 Control -->
+            <button id="load-structure" class="btn btn-primary">
+                <span class="icon">📋</span>
+                1. 載入課程列表
+            </button>
+
+            <!-- Step 2 Control -->
+            <button id="start-capture" class="btn btn-success hidden">
+                <span class="icon">🎬</span>
+                2. 開始擷取所選章節
+            </button>
+
+            <button id="stop-recording" class="btn btn-danger hidden">
+                <span class="icon">⏹️</span>
+                停止擷取
+            </button>
+
+            <!-- Step 3 Control -->
+            <button id="download-transcripts" class="btn btn-success hidden">
+                <span class="icon">📦</span>
+                3. 下載 ZIP 檔案
+            </button>
+
+            <button id="clear-transcripts" class="btn btn-secondary hidden">
+                <span class="icon">🗑️</span>
+                清除資料
+            </button>
+        </div>
+
+        <div id="stats" class="stats hidden">
+            <h4>📊 已擷取資料</h4>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value" id="section-count">0</span>
+                    <span class="stat-label">章節</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="lecture-count">0</span>
+                    <span class="stat-label">課程</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Selection Area -->
+        <div id="section-selection" class="section-selection hidden">
+            <div class="selection-header">
+                <h4>📥 請勾選要下載的章節</h4>
+                <label class="select-all-toggle">
+                    <input type="checkbox" id="select-all-sections" checked>
+                    <span>全選</span>
+                </label>
+            </div>
+            <div id="sections-list" class="sections-list">
+                <!-- Sections will be injected here -->
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ for better learning</p>
+        </footer>
+    </div>
+
+    <script src="jszip.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>
